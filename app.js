@@ -55,7 +55,7 @@ async function loadMakes(makeInput,modelInput){
       allMakes=[...new Set((d.Results||[]).map(x=>x.Make_Name).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
     }
     const dl=makeListFor(makeInput); dl.innerHTML=allMakes.map(x=>`<option value="${esc(x)}"></option>`).join('');
-    makeInput.disabled=false; makeInput.placeholder='Make — type to search';
+    makeInput.disabled=false; makeInput.placeholder='Make';
   }catch{makeInput.placeholder='Connection required'}
 }
 async function loadModels(yearSel,makeInput,modelInput){
@@ -66,7 +66,7 @@ async function loadModels(yearSel,makeInput,modelInput){
     const d=await getJSON(`https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/${encodeURIComponent(make)}/modelyear/${year}?format=json`);
     const list=[...new Set((d.Results||[]).map(x=>x.Model_Name).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
     const dl=makeListFor(modelInput); dl.innerHTML=list.map(x=>`<option value="${esc(x)}"></option>`).join('');
-    modelInput.disabled=false; modelInput.placeholder=list.length?'Model — type to search':'No models found';
+    modelInput.disabled=false; modelInput.placeholder=list.length?'Model':'No models found';
   }catch{modelInput.placeholder='Could not load models'}
 }
 async function decodeInto(vinInput,status,yearSel,makeInput,modelInput,trimInput){
