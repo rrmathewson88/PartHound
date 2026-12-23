@@ -147,7 +147,7 @@ if('serviceWorker' in navigator){
       for(const r of regs) await r.unregister();
       const keys=await caches.keys();
       await Promise.all(keys.filter(k=>k.startsWith('parthound-')).map(k=>caches.delete(k)));
-      await navigator.serviceWorker.register('./sw-v443.js?v=443',{scope:'./'});
+      await navigator.serviceWorker.register('./sw-v443.js?v=444',{scope:'./'});
     }catch(e){console.warn('PartHound cache reset:',e)}
   },{once:true});
 }
