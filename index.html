@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<meta name="theme-color" content="#1b1d20" />
+<meta name="theme-color" content="#e6e7df" />
 <meta name="description" content="PartHound — vehicle-specific automotive parts search and fitment workspace." />
-<link rel="manifest" href="manifest.json" />
-<link rel="icon" href="icon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="icon-192.png" />
+
+<link rel="icon" href="hound.webp" type="image/webp" />
+
 <title>PartHound</title>
-<link rel="stylesheet" href="styles.css?v=444" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="stylesheet" href="styles.css?v=450" />
 </head>
 <body>
 <header class="topbar">
   <div class="brand-lockup">
-    <div class="mark" aria-label="PartHound logo"><span class="magnifier"></span><span class="wrench"></span></div>
-    <div><div class="eyebrow">MECHANICAL PARTS INTELLIGENCE</div><h1>PartHound <small style="font-size:10px;color:#a6a8ab;vertical-align:middle">v4.4.3</small></h1></div>
+    <img class="hound-mark" src="hound.webp" alt="Bloodhound holding a wrench" />
+    <div><h1>Part<span>Hound</span></h1><div class="eyebrow">VEHICLE PARTS & PROJECTS</div></div>
   </div>
   <div class="top-actions"><span id="networkBadge" class="network-badge">ONLINE</span><button id="installBtn" class="ghost" hidden>INSTALL</button></div>
 </header>
@@ -23,32 +25,34 @@
 
 
 <main>
+<div class="material-band" aria-hidden="true"></div>
 <section class="hero card steel-panel">
-  <div class="status-strip"><span class="status-dot"></span> VEHICLE + PART SEARCH READY</div>
-  <h2>Pick a vehicle. Find the part.</h2>
-  <p>No garage entry required. Choose any vehicle below, decode a VIN, or reuse one from your garage.</p>
+  <div class="hero-intro"><div class="intro-copy"><div class="status-strip">A BETTER WAY TO SEARCH PARTS</div>
+  <h2>Find the part.<br><span>Keep building.</span></h2>
+  <p>Find the parts that fit.</p></div><img class="hero-hound" src="hound.webp" alt="" /></div>
 
-  <div class="vehicle-picker">
-    <div class="picker-head"><strong>SEARCH VEHICLE</strong><span id="vehicleContextBadge">NO VEHICLE SELECTED</span></div>
+  <div class="search-block">
+    <label for="searchInput">FIND A PART</label>
+    <div class="search-controls"><input id="searchInput" autocomplete="off" placeholder="Part name or part number" /><button id="searchBtn">SEARCH PARTS</button></div>
+  </div>
+  <div id="recentSearches" class="chips"></div>
+
+  <div class="vehicle-picker"><div class="panel-caption">VEHICLE WORKSPACE</div>
+    <div class="picker-head"><div><div class="picker-kicker">VEHICLE DETAILS</div><strong>Choose your vehicle</strong></div><span id="vehicleContextBadge">NO VEHICLE SELECTED</span></div>
     <div class="vin-inline">
-      <input id="searchVin" maxlength="17" placeholder="VIN (optional)" autocomplete="off" />
+      <input id="searchVin" maxlength="17" aria-label="VIN (optional)" placeholder="Enter VIN (optional)" autocomplete="off" />
       <button id="searchVinBtn" class="secondary">DECODE VIN</button>
     </div>
     <div id="searchVinStatus" class="helper"></div>
     <div class="vehicle-fields">
       <select id="searchYear" aria-label="Year"><option value="">Year</option></select>
-      <input id="searchMake" aria-label="Make" list="searchMakeList" placeholder="Make — type to search" disabled autocomplete="off" /><datalist id="searchMakeList"></datalist>
-      <input id="searchModel" aria-label="Model" list="searchModelList" placeholder="Model — type to search" disabled autocomplete="off" /><datalist id="searchModelList"></datalist>
-      <input id="searchTrim" placeholder="Trim / engine (optional)" />
+      <input id="searchMake" aria-label="Make" list="searchMakeList" placeholder="Make" disabled autocomplete="off" /><datalist id="searchMakeList"></datalist>
+      <input id="searchModel" aria-label="Model" list="searchModelList" placeholder="Model" disabled autocomplete="off" /><datalist id="searchModelList"></datalist>
+      <input id="searchTrim" placeholder="Trim / engine (optional)" aria-label="Trim or engine (optional)" />
     </div>
-    <div class="picker-actions"><button id="useVehicleBtn">USE FOR SEARCH</button><button id="saveContextBtn" class="ghost" disabled>SAVE TO GARAGE</button></div>
+    <div class="picker-actions"><button id="useVehicleBtn">SELECT VEHICLE</button><button id="saveContextBtn" class="ghost" disabled>SAVE VEHICLE</button></div>
   </div>
 
-  <div class="search-block">
-    <input id="searchInput" autocomplete="off" placeholder="Part name, OEM number, aftermarket number, or fitment question" />
-    <button id="searchBtn">SEARCH PARTS</button>
-  </div>
-  <div id="recentSearches" class="chips"></div>
 </section>
 
 <section class="section-head"><div><div class="section-kicker">LIVE SOURCE LAUNCHER</div><h3>Search sources</h3></div><span id="queryLabel" class="muted"></span></section>
@@ -66,19 +70,19 @@
 <section class="section-head"><div><div class="section-kicker">SERVICE BAY</div><h3>Service manual</h3></div><span id="serviceVehicle" class="muted"></span></section>
 <section class="card service-manual">
   <div class="service-toolbar">
-    <div><strong id="serviceHeading">Vehicle service workspace</strong><p class="muted">Use Mitchell 1 DIY for licensed repair information. Keep your own searchable notes and specs here in PartHound.</p></div>
-    <button id="openMitchellBtn">OPEN MITCHELL DIY</button>
+    <div><strong id="serviceHeading">Vehicle service workspace</strong><p class="muted">Open Mitchell 1 DIY or keep your own service notes.</p></div>
+    <button id="openMitchellBtn">OPEN MITCHELL 1 DIY</button>
   </div>
-  <div class="service-search"><input id="serviceSearch" placeholder="Search your service notes, e.g. brakes, torque, coolant…" /><button id="addServiceBtn" class="secondary">+ ADD NOTE</button></div>
+  <div class="service-search"><input id="serviceSearch" placeholder="Search service notes…" /><button id="addServiceBtn" class="secondary">+ ADD NOTE</button></div>
   <div class="service-cats" id="serviceCats"></div>
   <div id="serviceEntries" class="service-entries"></div>
   <div class="torque-panel">
     <div class="torque-head">
-      <div><div class="section-kicker">QUICK REFERENCE</div><h4>Torque specs</h4><p class="muted">Save verified fastener torque values for the selected vehicle. PartHound automatically shows both ft-lb and N·m.</p></div>
+      <div><div class="section-kicker">QUICK REFERENCE</div><h4>Torque specs</h4><p class="muted">Save verified specs in ft-lb or N·m.</p></div>
       <button id="addTorqueBtn" class="secondary">+ ADD TORQUE SPEC</button>
     </div>
     <div class="torque-search-row">
-      <input id="torqueSearch" placeholder="Search component, fastener, location or note…" />
+      <input id="torqueSearch" placeholder="Search torque specs…" />
       <select id="torqueSystem" aria-label="Preferred torque units"><option value="both">SHOW BOTH UNITS</option><option value="ftlb">FT-LB FIRST</option><option value="nm">N·M FIRST</option></select>
     </div>
     <div id="torqueEntries" class="torque-entries"></div>
@@ -89,7 +93,7 @@
 <section id="saved" class="result-list"></section>
 
 <section class="section-head"><div><div class="section-kicker">BUILD LOG</div><h3>Project notes</h3></div><div class="mini-actions"><button id="exportBtn" class="link-btn">EXPORT</button><button id="importBtn" class="link-btn">IMPORT</button></div></section>
-<section class="card project-card"><textarea id="projectNotes" placeholder="Torque specs, measurements, donor notes, part numbers, cross-fit observations…"></textarea><input id="importFile" type="file" accept="application/json" hidden /></section>
+<section class="card project-card"><textarea id="projectNotes" placeholder="Measurements, part numbers, build notes…"></textarea><input id="importFile" type="file" accept="application/json" hidden /></section>
 </main>
 
 <dialog id="vehicleDialog"><form method="dialog" id="vehicleForm">
@@ -100,7 +104,7 @@
   <label>Make</label><input id="vehMake" list="vehMakeList" placeholder="Type to search makes" disabled autocomplete="off" /><datalist id="vehMakeList"></datalist>
   <label>Model</label><input id="vehModel" list="vehModelList" placeholder="Type to search models" disabled autocomplete="off" /><datalist id="vehModelList"></datalist>
   <label>Trim / engine / drivetrain</label><input id="vehTrim" placeholder="Optional" />
-  <div class="dialog-actions"><button value="cancel" class="ghost">CANCEL</button><button value="default">SAVE TO GARAGE</button></div>
+  <div class="dialog-actions"><button value="cancel" class="ghost">CANCEL</button><button value="default">SAVE VEHICLE</button></div>
 </form></dialog>
 
 <dialog id="listingDialog"><form method="dialog" id="listingForm">
@@ -135,6 +139,6 @@
 </form></dialog>
 
 <template id="resultTemplate"><article class="result card"><div class="result-top"><div><div class="source"></div><h4 class="title"></h4></div><span class="confidence"></span></div><div class="meta"></div><p class="fitment"></p><div class="result-bottom"><strong class="price"></strong><div class="actions"><button class="ghost save-btn">SAVE</button><button class="open-btn">OPEN</button></div></div></article></template>
-<script src="app.js?v=444"></script>
+<script src="app.js?v=450"></script>
 </body>
 </html>

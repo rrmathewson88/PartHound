@@ -41,7 +41,7 @@ function renderSaved(){const wrap=$('#saved');wrap.innerHTML='';if(!saved.length
 function runSearch(){const raw=$('#searchInput').value.trim();if(!raw)return;if(!context){alert('Choose a vehicle first.');return}lastQuery=raw;recent=[raw,...recent.filter(x=>x.toLowerCase()!==raw.toLowerCase())].slice(0,8);renderRecent();renderSources(raw);renderResults(matches(raw))}
 function refreshSearch(){if(lastQuery){$('#searchInput').value=lastQuery;renderSources(lastQuery);renderResults(matches(lastQuery))}}
 function parseAmt(v){const n=parseFloat(String(v||'').replace(/[$,\s]/g,''));return Number.isFinite(n)?n:0}
-function renderListings(){const w=$('#listingTable');w.innerHTML='';if(!listings.length){w.innerHTML='<div class="empty-state">Add promising listings. PartHound ranks item price + shipping.</div>';$('#bestDeal').textContent='Add listings to compare delivered prices.';return}const s=[...listings].sort((a,b)=>a.price+a.shipping-b.price-b.shipping),best=s[0];$('#bestDeal').innerHTML=`BEST DELIVERED: <strong>${money(best.price+best.shipping)}</strong> — ${esc(best.seller)} • ${esc(best.title)}`;s.forEach(x=>{const r=document.createElement('div');r.className='listing-row';r.innerHTML=`<div><strong>${esc(x.seller)}</strong><span>${esc(x.title)}</span><small>${esc(x.confidence)}</small></div><div class="cost"><span>${money(x.price)} + ${money(x.shipping)} ship</span><strong>${money(x.price+x.shipping)}</strong></div><div class="listing-actions">${x.url?'<button class="ghost open">OPEN</button>':''}<button class="ghost remove">×</button></div>`;r.querySelector('.open')?.addEventListener('click',()=>window.open(x.url,'_blank','noopener'));r.querySelector('.remove').onclick=()=>{listings=listings.filter(l=>l.id!==x.id);store.set('ph_listings_v4',listings);renderListings()};w.appendChild(r)})}
+function renderListings(){const w=$('#listingTable');w.innerHTML='';if(!listings.length){w.innerHTML='<div class="empty-state">Add listings to compare total prices.</div>';$('#bestDeal').textContent='Add listings to compare delivered prices.';return}const s=[...listings].sort((a,b)=>a.price+a.shipping-b.price-b.shipping),best=s[0];$('#bestDeal').innerHTML=`BEST DELIVERED: <strong>${money(best.price+best.shipping)}</strong> — ${esc(best.seller)} • ${esc(best.title)}`;s.forEach(x=>{const r=document.createElement('div');r.className='listing-row';r.innerHTML=`<div><strong>${esc(x.seller)}</strong><span>${esc(x.title)}</span><small>${esc(x.confidence)}</small></div><div class="cost"><span>${money(x.price)} + ${money(x.shipping)} ship</span><strong>${money(x.price+x.shipping)}</strong></div><div class="listing-actions">${x.url?'<button class="ghost open">OPEN</button>':''}<button class="ghost remove">×</button></div>`;r.querySelector('.open')?.addEventListener('click',()=>window.open(x.url,'_blank','noopener'));r.querySelector('.remove').onclick=()=>{listings=listings.filter(l=>l.id!==x.id);store.set('ph_listings_v4',listings);renderListings()};w.appendChild(r)})}
 async function getJSON(url){const r=await fetch(url);if(!r.ok)throw Error();return r.json()}
 function fillYears(sel){const y=new Date().getFullYear()+1;for(let n=y;n>=1981;n--){const o=document.createElement('option');o.value=o.textContent=n;sel.appendChild(o)}}
 let allMakes=[];
@@ -55,7 +55,7 @@ async function loadMakes(makeInput,modelInput){
       allMakes=[...new Set((d.Results||[]).map(x=>x.Make_Name).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
     }
     const dl=makeListFor(makeInput); dl.innerHTML=allMakes.map(x=>`<option value="${esc(x)}"></option>`).join('');
-    makeInput.disabled=false; makeInput.placeholder='Make — type to search';
+    makeInput.disabled=false; makeInput.placeholder='Make';
   }catch{makeInput.placeholder='Connection required'}
 }
 async function loadModels(yearSel,makeInput,modelInput){
@@ -66,7 +66,7 @@ async function loadModels(yearSel,makeInput,modelInput){
     const d=await getJSON(`https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/${encodeURIComponent(make)}/modelyear/${year}?format=json`);
     const list=[...new Set((d.Results||[]).map(x=>x.Model_Name).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
     const dl=makeListFor(modelInput); dl.innerHTML=list.map(x=>`<option value="${esc(x)}"></option>`).join('');
-    modelInput.disabled=false; modelInput.placeholder=list.length?'Model — type to search':'No models found';
+    modelInput.disabled=false; modelInput.placeholder=list.length?'Model':'No models found';
   }catch{modelInput.placeholder='Could not load models'}
 }
 async function decodeInto(vinInput,status,yearSel,makeInput,modelInput,trimInput){
@@ -98,7 +98,7 @@ function renderService(){
   const q=$('#serviceSearch')?.value.trim().toLowerCase()||'';
   const vehicleKey=v?[v.year,v.make,v.model].join('|').toLowerCase():'';
   const rows=serviceNotes.filter(n=>(!vehicleKey||n.vehicleKey===vehicleKey)&&(serviceCategory==='All'||n.category===serviceCategory)&&(!q||[n.title,n.body,n.category,n.source].join(' ').toLowerCase().includes(q)));
-  $('#serviceEntries').innerHTML=rows.length?rows.map(n=>`<article class="service-entry"><div><span>${esc(n.category)}</span><h4>${esc(n.title)}</h4><p>${esc(n.body).replace(/\n/g,'<br>')}</p>${n.source?`<small>Source: ${esc(n.source)}</small>`:''}</div><button class="link-btn danger service-delete" data-id="${esc(n.id)}">DELETE</button></article>`).join(''):`<div class="empty-state">No matching service notes yet. Add your own specs or procedure notes, or open Mitchell 1 DIY for the licensed service information.</div>`;
+  $('#serviceEntries').innerHTML=rows.length?rows.map(n=>`<article class="service-entry"><div><span>${esc(n.category)}</span><h4>${esc(n.title)}</h4><p>${esc(n.body).replace(/\n/g,'<br>')}</p>${n.source?`<small>Source: ${esc(n.source)}</small>`:''}</div><button class="link-btn danger service-delete" data-id="${esc(n.id)}">DELETE</button></article>`).join(''):`<div class="empty-state">No notes found. Add a note or open Mitchell 1 DIY.</div>`;
   $$('.service-delete').forEach(b=>b.onclick=()=>{if(confirm('Delete this service note?')){serviceNotes=serviceNotes.filter(n=>n.id!==b.dataset.id);store.set('ph_service_notes_v43',serviceNotes);renderService()}});
 }
 $('#openMitchellBtn').onclick=()=>window.open('https://diy.eautorepair.net/','_blank','noopener');
@@ -112,7 +112,7 @@ function renderTorque(){
   const box=$('#torqueEntries'); if(!box)return;
   const key=torqueVehicleKey(context), q=$('#torqueSearch')?.value.trim().toLowerCase()||'', pref=$('#torqueSystem')?.value||'both';
   const rows=torqueSpecs.filter(t=>(!key||t.vehicleKey===key)&&(!q||[t.component,t.fastener,t.angle,t.source,t.notes].join(' ').toLowerCase().includes(q)));
-  box.innerHTML=rows.length?rows.map(t=>{const c=torqueConvert(t.value,t.unit)||{};const f=`${fmtTorque(c.ftlb)} ft-lb`, n=`${fmtTorque(c.nm)} N·m`;const primary=pref==='nm'?n:f;const secondary=pref==='nm'?f:n;return `<article class="torque-entry"><div class="torque-main"><span class="torque-label">${esc(t.component)}</span><h5>${esc(t.fastener||'Fastener')}</h5>${t.angle?`<div class="torque-angle">${esc(t.angle)}</div>`:''}${t.notes?`<p>${esc(t.notes)}</p>`:''}${t.source?`<small>Source: ${esc(t.source)}</small>`:''}</div><div class="torque-value"><strong>${pref==='both'?`${f} <em>/</em> ${n}`:primary}</strong>${pref!=='both'?`<small>${secondary}</small>`:''}<button class="link-btn danger torque-delete" data-id="${esc(t.id)}">DELETE</button></div></article>`}).join(''):`<div class="empty-state">No saved torque specs for this vehicle yet. Add verified values from Mitchell 1 DIY or another trusted source.</div>`;
+  box.innerHTML=rows.length?rows.map(t=>{const c=torqueConvert(t.value,t.unit)||{};const f=`${fmtTorque(c.ftlb)} ft-lb`, n=`${fmtTorque(c.nm)} N·m`;const primary=pref==='nm'?n:f;const secondary=pref==='nm'?f:n;return `<article class="torque-entry"><div class="torque-main"><span class="torque-label">${esc(t.component)}</span><h5>${esc(t.fastener||'Fastener')}</h5>${t.angle?`<div class="torque-angle">${esc(t.angle)}</div>`:''}${t.notes?`<p>${esc(t.notes)}</p>`:''}${t.source?`<small>Source: ${esc(t.source)}</small>`:''}</div><div class="torque-value"><strong>${pref==='both'?`${f} <em>/</em> ${n}`:primary}</strong>${pref!=='both'?`<small>${secondary}</small>`:''}<button class="link-btn danger torque-delete" data-id="${esc(t.id)}">DELETE</button></div></article>`}).join(''):`<div class="empty-state">No torque specs saved. Add a verified spec.</div>`;
   $$('.torque-delete').forEach(b=>b.onclick=()=>{if(confirm('Delete this torque spec?')){torqueSpecs=torqueSpecs.filter(t=>t.id!==b.dataset.id);store.set('ph_torque_specs_v44',torqueSpecs);renderTorque()}});
 }
 $('#addTorqueBtn').onclick=()=>{if(!context){alert('Select a vehicle first so the torque spec is saved to the right vehicle.');return}$('#torqueDialog').showModal()};
@@ -138,18 +138,11 @@ $('#clearSavedBtn').onclick=()=>{if(saved.length&&confirm('Clear all saved parts
 const notes=$('#projectNotes');notes.value=localStorage.getItem('ph_notes')||'';notes.oninput=()=>localStorage.setItem('ph_notes',notes.value);$('#exportBtn').onclick=exportData;$('#importBtn').onclick=()=>$('#importFile').click();$('#importFile').onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''};
 function setNetwork(){const on=navigator.onLine;$('#networkBadge').textContent=on?'ONLINE':'OFFLINE';$('#networkBadge').classList.toggle('offline',!on)}window.addEventListener('online',setNetwork);window.addEventListener('offline',setNetwork);setNetwork();
 let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('#installBtn').hidden=false});$('#installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('#installBtn').hidden=true};
-if('serviceWorker' in navigator){
-  window.addEventListener('load',async()=>{
-    try{
-      localStorage.removeItem('ph_lock_hash_v42');
-      sessionStorage.removeItem('ph_lock_hash_v42');
-      const regs=await navigator.serviceWorker.getRegistrations();
-      for(const r of regs) await r.unregister();
-      const keys=await caches.keys();
-      await Promise.all(keys.filter(k=>k.startsWith('parthound-')).map(k=>caches.delete(k)));
-      await navigator.serviceWorker.register('./sw-v443.js?v=444',{scope:'./'});
-    }catch(e){console.warn('PartHound cache reset:',e)}
-  },{once:true});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw-v450.js', { scope: './' })
+      .catch(e => console.warn('PartHound offline setup:', e));
+  }, { once: true });
 }
 function initRender(){if(context)$('#vehicleContextBadge').textContent=label(context).toUpperCase();renderGarage();renderSaved();renderListings();renderRecent();renderService();renderTorque();if(lastQuery){$('#searchInput').value=lastQuery;refreshSearch()}else{renderSources('');renderResults([])}}
 initRender();
