@@ -15,7 +15,7 @@
 <header class="topbar">
   <div class="brand-lockup">
     <div class="mark" aria-label="PartHound logo"><span class="magnifier"></span><span class="wrench"></span></div>
-    <div><div class="eyebrow">MECHANICAL PARTS INTELLIGENCE</div><h1>PartHound <small style="font-size:10px;color:#a6a8ab;vertical-align:middle">v4.4.3</small></h1></div>
+    <div><div class="eyebrow">AUTOMOTIVE PARTS SEARCH</div><h1>PartHound</h1></div>
   </div>
   <div class="top-actions"><span id="networkBadge" class="network-badge">ONLINE</span><button id="installBtn" class="ghost" hidden>INSTALL</button></div>
 </header>
@@ -24,31 +24,32 @@
 
 <main>
 <section class="hero card steel-panel">
-  <div class="status-strip"><span class="status-dot"></span> VEHICLE + PART SEARCH READY</div>
-  <h2>Pick a vehicle. Find the part.</h2>
-  <p>No garage entry required. Choose any vehicle below, decode a VIN, or reuse one from your garage.</p>
+  <div class="status-strip"><span class="status-dot"></span> BUILT FOR YOUR NEXT BUILD</div>
+  <h2>Find the right part.<br><span>Get back to the build.</span></h2>
+  <p>Search parts and compare sources with your vehicle in mind.</p>
+
+  <div class="search-block">
+    <label for="searchInput">WHAT ARE YOU LOOKING FOR?</label>
+    <div class="search-controls"><input id="searchInput" autocomplete="off" placeholder="Part name or part number" /><button id="searchBtn">SEARCH PARTS <span aria-hidden="true">↗</span></button></div>
+  </div>
+  <div id="recentSearches" class="chips"></div>
 
   <div class="vehicle-picker">
-    <div class="picker-head"><strong>SEARCH VEHICLE</strong><span id="vehicleContextBadge">NO VEHICLE SELECTED</span></div>
+    <div class="picker-head"><div><div class="picker-kicker">YOUR FITMENT</div><strong>Choose your vehicle</strong></div><span id="vehicleContextBadge">NO VEHICLE SELECTED</span></div>
     <div class="vin-inline">
-      <input id="searchVin" maxlength="17" placeholder="VIN (optional)" autocomplete="off" />
+      <input id="searchVin" maxlength="17" aria-label="VIN (optional)" placeholder="Enter VIN (optional)" autocomplete="off" />
       <button id="searchVinBtn" class="secondary">DECODE VIN</button>
     </div>
     <div id="searchVinStatus" class="helper"></div>
     <div class="vehicle-fields">
       <select id="searchYear" aria-label="Year"><option value="">Year</option></select>
-      <input id="searchMake" aria-label="Make" list="searchMakeList" placeholder="Make — type to search" disabled autocomplete="off" /><datalist id="searchMakeList"></datalist>
-      <input id="searchModel" aria-label="Model" list="searchModelList" placeholder="Model — type to search" disabled autocomplete="off" /><datalist id="searchModelList"></datalist>
-      <input id="searchTrim" placeholder="Trim / engine (optional)" />
+      <input id="searchMake" aria-label="Make" list="searchMakeList" placeholder="Make" disabled autocomplete="off" /><datalist id="searchMakeList"></datalist>
+      <input id="searchModel" aria-label="Model" list="searchModelList" placeholder="Model" disabled autocomplete="off" /><datalist id="searchModelList"></datalist>
+      <input id="searchTrim" placeholder="Trim / engine (optional)" aria-label="Trim or engine (optional)" />
     </div>
     <div class="picker-actions"><button id="useVehicleBtn">USE FOR SEARCH</button><button id="saveContextBtn" class="ghost" disabled>SAVE TO GARAGE</button></div>
   </div>
 
-  <div class="search-block">
-    <input id="searchInput" autocomplete="off" placeholder="Part name, OEM number, aftermarket number, or fitment question" />
-    <button id="searchBtn">SEARCH PARTS</button>
-  </div>
-  <div id="recentSearches" class="chips"></div>
 </section>
 
 <section class="section-head"><div><div class="section-kicker">LIVE SOURCE LAUNCHER</div><h3>Search sources</h3></div><span id="queryLabel" class="muted"></span></section>
